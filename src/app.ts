@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
+// import helmet from 'helmet';
+import * as Helmet from 'helmet';
+const helmet = Helmet.default;
 import { toNodeHandler } from 'better-auth/node';
 import { env } from './config/env.js';
 import { getAuth } from './config/auth.js';
