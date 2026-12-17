@@ -1,8 +1,7 @@
 import express from 'express';
 import cors from 'cors';
-// import helmet from 'helmet';
-import * as Helmet from 'helmet';
-const helmet = Helmet.default;
+import helmet from 'helmet';
+
 import { toNodeHandler } from 'better-auth/node';
 import { env } from './config/env.js';
 import { getAuth } from './config/auth.js';
@@ -16,7 +15,8 @@ export function createApp() {
   const app = express();
   if (env.isProd) app.set('trust proxy', 1);
 
-  app.use(helmet());
+  //app.use(helmet());
+  app.use((helmet as unknown as () => express.RequestHandler)());
   const corsMiddleware = cors({
     origin: (origin, cb) => {
       // Non-browser clients (no Origin header) and whitelisted frontends are allowed.
