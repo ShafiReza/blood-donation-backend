@@ -7,16 +7,35 @@ import { ContactMessage } from '../models/ContactMessage.js';
 
 mongoose.set('strictQuery', true);
 
+// export async function connectDB(): Promise<void> {
+//   try {
+//     await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
+//     console.log(`✅ MongoDB connected (${mongoose.connection.name})`);
+//   } catch (err) {
+//     console.error('❌ Could not connect to MongoDB. Check MONGODB_URI and that the database is reachable.');
+//     console.error(`   ${(err as Error).message}`);
+//     process.exit(1);
+//   }
+// }
+
+
 export async function connectDB(): Promise<void> {
   try {
-    await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
-    console.log(`✅ MongoDB connected (${mongoose.connection.name})`);
+    if (mongoose.connection.readyState === 1) {
+      return;
+    }
+
+    await mongoose.connect(env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 10000,
+    });
+
+    console.log(`MongoDB connected (${mongoose.connection.name})`);
   } catch (err) {
-    console.error('❌ Could not connect to MongoDB. Check MONGODB_URI and that the database is reachable.');
-    console.error(`   ${(err as Error).message}`);
-    process.exit(1);
+    console.error('MongoDB connection failed:', err);
+    throw err;
   }
 }
+
 
 /** Creates every index declared on the Mongoose models (safe to run repeatedly). */
 // export async function ensureIndexes(): Promise<void> {
