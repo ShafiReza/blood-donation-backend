@@ -1,7 +1,16 @@
+// import rateLimit from 'express-rate-limit';
 import rateLimit from 'express-rate-limit';
 
+// const make = (windowMs: number, limit: number, message: string) =>
+//   rateLimit({
+//     windowMs,
+//     limit,
+//     standardHeaders: 'draft-7',
+//     legacyHeaders: false,
+//     message: { success: false, message },
+//   });
 const make = (windowMs: number, limit: number, message: string) =>
-  rateLimit({
+  (rateLimit as any)({
     windowMs,
     limit,
     standardHeaders: 'draft-7',
