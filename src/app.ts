@@ -25,6 +25,7 @@ export function createApp() {
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+    exposedHeaders: ['set-auth-token'],
   });
   // The Stripe webhook is a server-to-server POST authenticated by its signature, not by origin.
   const gatewayCallback = /^\/api\/payments\/webhook\/?$/;

@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { mongodbAdapter } from 'better-auth/adapters/mongodb';
+import { bearer } from 'better-auth/plugins';
 import mongoose from 'mongoose';
 import { env } from './env.js';
 
@@ -9,6 +10,8 @@ function build() {
 
   return betterAuth({
     appName: 'LifeFlow',
+    // Lets the session token travel in an Authorization header, for browsers that block cross-site cookies.
+    plugins: [bearer()],
     baseURL: env.BETTER_AUTH_URL,
     secret: env.BETTER_AUTH_SECRET,
     database: mongodbAdapter(db as never),
